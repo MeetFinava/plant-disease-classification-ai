@@ -132,6 +132,7 @@ curl -F "file=@leaf.jpg" -F "crop=tomato" http://localhost:8000/api/predict
 | `MODEL_DIR` | API | `models/` |
 | `METRICS_FILE` | API | `results/metrics.json` |
 | `FRONTEND_DIST` | API | `frontend/dist` |
+| `API_PROXY` | Development server | `http://localhost:8000` |
 | `VITE_API_URL` | Web app build | same origin |
 
 To host the web app on its own (for example on Vercel), set the root directory to `frontend`, set `VITE_API_URL` to the API's address and add the web app's address to `CORS_ORIGINS`.
