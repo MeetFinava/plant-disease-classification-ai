@@ -1,0 +1,9 @@
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+.git
+.venv
+.env*
+frontend/dist
+ml/data
+ml/artifacts

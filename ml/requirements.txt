@@ -1,0 +1,11 @@
+# Training and evaluation only. The API needs just backend/requirements.txt.
+tensorflow-cpu>=2.17,<2.23
+keras>=3.6
+numpy>=1.26,<2.5   # TensorFlow 2.22 fails to import with NumPy 2.6
+tf2onnx>=1.16
+onnx>=1.16
+onnxruntime>=1.19
+pillow>=10
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
