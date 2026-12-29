@@ -1,218 +1,85 @@
-# 🌿 Plant Disease Classification
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img src="docs/banner-light.svg" alt="Plant Disease AI: web prototype for leaf-image diagnosis." width="100%">
+</picture>
 
-**An AI-powered plant disease detection system that helps identify plant diseases from leaf images and provides useful treatment recommendations.**
+<p align="center">
+![React 18](https://img.shields.io/badge/React_18-1a1a1a?style=flat-square&logo=react&logoColor=white)
+![Material UI](https://img.shields.io/badge/Material_UI-1a1a1a?style=flat-square&logo=mui&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-1a1a1a?style=flat-square&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-1a1a1a?style=flat-square&logo=python&logoColor=white)
+</p>
 
-## 📌 About the Project
+# Plant Disease Classification
 
-Plant Disease Classification is an AI/ML-based application designed to detect plant diseases using images of plant leaves. The system analyzes an uploaded image using a deep learning model and predicts the corresponding disease class.
+A web app where you upload a photo of a leaf and see a diagnosis: plant, disease and confidence. It is the web side of a team project on detecting plant diseases from leaf images.
 
-The goal of this project is to help farmers, gardeners, and agricultural enthusiasts identify potential plant diseases at an early stage and access relevant information about possible treatments.
+> [!IMPORTANT]
+> **The predictions in this repository are simulated.** The API looks at the colours in the photo and uses random numbers to pick a result. The trained model and its training code are not included. Do not use the results for real plant care.
 
-The application combines a deep learning model with a FastAPI backend and a React frontend to provide an interactive and user-friendly experience.
+## 🔬 The research behind it
 
-## ✨ Features
+In the team project we identified plant diseases from leaf images with a **CNN** and **MobileNet transfer learning** in TensorFlow/Keras. The CNN was overfitting, which we solved through data cleaning and better labelling. We prepared a research paper, which is not published yet.
 
-- 🌱 **AI-Powered Disease Detection:** Classifies plant diseases from leaf images using a trained deep learning model.
-- 🖼️ **Image Upload:** Upload a plant leaf image for disease prediction.
-- 🔍 **Disease Classification:** Identifies the predicted disease class based on the input image.
-- 💊 **Treatment Recommendations:** Provides relevant treatment suggestions based on the predicted disease.
-- 🌐 **Interactive Web Interface:** React-based frontend for a smooth user experience.
-- ⚡ **Fast API Backend:** FastAPI handles image processing and model inference.
-- 🧠 **Deep Learning Integration:** Uses a trained model saved as `plant_disease_model.h5`.
+## ✨ What is in this repository
 
-## 🛠️ Tech Stack
+- 📷 Drag-and-drop photo upload with a plant selector
+- 📊 Result view with the top three predictions and confidence scores
+- 🌿 Plant information and contact pages
+- 🌍 Interface in English, Spanish, French and Hindi
+- ⚡ FastAPI service with `/predict`, `/classes` and `/health`, covering 22 classes across apple, tomato, potato, corn, grape and pepper
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| TensorFlow / Keras | Deep learning model and inference |
-| FastAPI | Backend API development |
-| React | Frontend development |
-| NumPy | Numerical operations |
-| Pillow / OpenCV | Image processing, if used in the implementation |
-| Uvicorn | Running the FastAPI server |
+## 🧭 How it fits together
 
-## 🏗️ System Architecture
-
-```text
-             User
-               |
-               v
-       React Frontend
-               |
-        Upload Leaf Image
-               |
-               v
-       FastAPI Backend
-               |
-               v
-      Image Preprocessing
-               |
-               v
-   Trained Deep Learning Model
-    plant_disease_model.h5
-               |
-               v
-       Disease Prediction
-               |
-               v
-   Treatment Recommendation
-               |
-               v
-      Result on React UI
+```mermaid
+flowchart LR
+    Photo["Leaf photo"] --> UI["React app"] --> API["FastAPI /predict"]
+    API --> Sim["Simulated prediction<br/>(a trained model belongs here)"]
+    Sim --> UI
 ```
 
-## 📂 Project Structure
+## 🚀 Run it on your computer
 
-```text
-Plant-Disease-Classification/
-│
-├── backend/
-│   ├── main.py
-│   ├── plant_disease_model.h5
-│   ├── requirements.txt
-│   └── ...
-│
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   ├── package.json
-│   └── ...
-│
-├── README.md
-└── .gitignore
-```
+**You need:** Python 3.9 or newer and Node.js.
 
-*Note: Update the folder names and file paths to match your actual repository structure.*
-
-## ⚙️ Installation and Setup
-
-### Prerequisites
-
-Make sure you have installed:
-
-- Python 3.10 or another version supported by your dependencies
-- Node.js and npm
-- Git
-
-### 1. Clone the Repository
+### Backend
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Plant-Disease-Classification.git
-cd Plant-Disease-Classification
-```
-
-### 2. Set Up the Backend
-
-Navigate to the backend directory:
-
-```bash
-cd backend
-```
-
-Create a virtual environment:
-
-```bash
+git clone https://github.com/MeetFinava/plant-disease-classification-ai.git
+cd plant-disease-classification-ai/plant-disease-app-backend
 python -m venv venv
-```
-
-Activate the environment on Windows:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-Install the dependencies:
-
-```bash
+source venv/bin/activate        # Windows PowerShell: .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
 ```
 
-Start the FastAPI server:
+API documentation: <http://localhost:8000/docs>
+
+### Frontend
+
+In a second terminal:
 
 ```bash
-uvicorn main:app --reload
-```
-
-The backend should now be available at:
-
-- API: `http://127.0.0.1:8000`
-- Interactive API documentation: `http://127.0.0.1:8000/docs`
-
-### 3. Set Up the Frontend
-
-Open a new terminal and navigate to the frontend directory:
-
-```bash
-cd frontend
-```
-
-Install the dependencies:
-
-```bash
+cd plant-disease-classification-ai/plant-disease-app-frontend
 npm install
+npm start
 ```
 
-Start the React development server:
+Open <http://localhost:3000>. The app calls `http://localhost:8000`; set `REACT_APP_API_URL` to use another address.
 
-```bash
-npm run dev
+## 📂 Folders
+
+```text
+plant-disease-app-backend/    FastAPI service (main.py)
+plant-disease-app-frontend/   React app (src/pages, src/components)
 ```
 
-If your project uses Create React App instead of Vite, use the appropriate start command configured in `package.json`.
+## 🔮 To make it a real classifier
 
-Open the local URL displayed in your terminal to access the application.
+- Add the trained model and the training code
+- Report accuracy, precision, recall and a confusion matrix on a separate test set
+- Match the plant list in the interface with what the model supports (cherry and strawberry are shown but not yet covered)
 
-## 🚀 How to Use
+## 👤 Author
 
-1. Start the FastAPI backend and React frontend.
-2. Open the application in your browser.
-3. Upload an image of a plant leaf.
-4. Submit the image for analysis.
-5. The trained model processes the image and predicts the disease class.
-6. View the prediction and the associated treatment recommendations.
-
-## 🧠 Machine Learning Workflow
-
-The disease classification pipeline follows these general steps:
-
-1. **Image Input:** Receive a plant leaf image from the user.
-2. **Preprocessing:** Resize and normalize the image according to the model's input requirements.
-3. **Model Inference:** Pass the processed image to the trained deep learning model.
-4. **Classification:** Determine the predicted class from the model's output.
-5. **Result Generation:** Return the prediction to the frontend.
-6. **Treatment Guidance:** Display the associated treatment information when available.
-
-The trained model is stored in the `plant_disease_model.h5` file.
-
-## 🔮 Future Improvements
-
-- 📱 Develop a mobile application using React Native.
-- 🌍 Add multilingual support for regional languages.
-- 📊 Display prediction confidence scores.
-- 📚 Expand the dataset to cover additional crops and diseases.
-- ☁️ Deploy the application to a cloud platform.
-- 🐳 Containerize the application using Docker.
-- 🌾 Add more detailed disease information and treatment guidance.
-- 📈 Evaluate model performance using precision, recall, F1-score, and a confusion matrix.
-
-## ⚠️ Disclaimer
-
-This application provides AI-generated disease predictions and general treatment guidance for educational and informational purposes. Predictions may be inaccurate, and treatment recommendations should be verified with a qualified agricultural expert before practical use.
-
-## 👨‍💻 Author
-
-**Meet Finava**
-
-Computer Science Engineer | AI/ML Developer
-
-- GitHub: [@MeetFinava](https://github.com/MeetFinava)
-- LinkedIn: [Add your LinkedIn profile](https://www.linkedin.com/)
-
-## ⭐ Support
-
-If you find this project useful, consider giving the repository a star ⭐ on GitHub.
-
----
-
-*Built with Python, deep learning, FastAPI, and React to explore AI-powered solutions for smarter agriculture.*
+**Meet Finava** · [Portfolio](https://meetfinava.vercel.app/en) · [LinkedIn](https://www.linkedin.com/in/meet-finava-732417272/) · [GitHub](https://github.com/MeetFinava)
