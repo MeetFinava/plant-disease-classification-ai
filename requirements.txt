@@ -1,0 +1,6 @@
+# Used by Vercel for the API function. Local setups use backend/requirements.txt.
+fastapi>=0.115,<1
+python-multipart>=0.0.9
+pillow>=10
+numpy>=1.26
+onnxruntime>=1.19

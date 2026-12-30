@@ -1,0 +1,10 @@
+# Nothing here is needed to run the deployed app.
+/.venv
+/ml
+/test-images
+/docs
+/backend/tests
+/leafcheck-*.zip
+node_modules
+__pycache__
+.env*

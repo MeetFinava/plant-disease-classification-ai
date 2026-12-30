@@ -9,6 +9,8 @@ Upload a photo of a leaf and get the likely disease, a confidence score and a he
 
 **95.0% accuracy on lab photos, 52.1% on photos taken outdoors.** That gap is the subject of the research; see [Results](#results).
 
+**Live demo:** <https://plant-disease-web-eight.vercel.app>
+
 ## Features
 
 - Diagnosis across **14 crops and 26 diseases** (38 classes with the healthy ones)
@@ -160,7 +162,18 @@ curl -F "file=@leaf.jpg" -F "crop=tomato" http://localhost:8000/api/predict
 | `API_PROXY` | Development server | `http://localhost:8000` |
 | `VITE_API_URL` | Web app build | same origin |
 
-To host the web app on its own (for example on Vercel), set the root directory to `frontend`, set `VITE_API_URL` to the API's address and add the web app's address to `CORS_ORIGINS`.
+To host the web app and the API separately, set `VITE_API_URL` to the API's address when building the web app, and add the web app's address to `CORS_ORIGINS`.
+
+## Deploy to Vercel
+
+The live demo is one Vercel project: the web app is served as static files and the API runs as a Python function ([`api/index.py`](api/index.py), configured in [`vercel.json`](vercel.json)). From the repository root:
+
+```bash
+npx vercel login
+npx vercel --prod
+```
+
+Keep the project's root directory set to the repository root.
 
 ## Development
 
@@ -172,6 +185,7 @@ cd ../frontend && npm test && npm run build
 ```
 
 ```text
+api/         entry point for Vercel
 backend/     FastAPI service
 frontend/    React web app (Vite)
 ml/          data preparation, training, evaluation, export
