@@ -1,0 +1,294 @@
+{
+  "models": {
+    "cnn": {
+      "name": "CNN from scratch",
+      "lab": {
+        "n": 8224,
+        "accuracy": 0.9637645914396887,
+        "accuracy_ci95": [
+          0.9596303501945526,
+          0.967534046692607
+        ],
+        "macro_f1": 0.9504945346996477,
+        "ece": 0.10833283922914051
+      },
+      "new_background": {
+        "n": 8224,
+        "accuracy": 0.30034046692607,
+        "accuracy_ci95": [
+          0.2907344357976654,
+          0.31067910992217895
+        ],
+        "macro_f1": 0.3692916224498574,
+        "ece": 0.29510749000983477
+      },
+      "field": {
+        "n": 236,
+        "accuracy": 0.046610169491525424,
+        "accuracy_ci95": [
+          0.0211864406779661,
+          0.07627118644067797
+        ],
+        "macro_f1": 0.04112300190731563,
+        "ece": 0.5172985066991236,
+        "crop_known_accuracy": 0.4491525423728814
+      },
+      "not_leaf": {
+        "n": 500,
+        "rejected": 0.998
+      },
+      "field_all": {
+        "n": 2561,
+        "accuracy": 0.054275673565013664,
+        "accuracy_ci95": [
+          0.04568527918781726,
+          0.06364701288559156
+        ],
+        "macro_f1": 0.056994884679450596,
+        "ece": 0.5250799414272282,
+        "crop_known_accuracy": 0.46153846153846156
+      }
+    },
+    "baseline": {
+      "name": "MobileNetV2 baseline",
+      "lab": {
+        "n": 8224,
+        "accuracy": 0.972397859922179,
+        "accuracy_ci95": [
+          0.96875,
+          0.9759241245136187
+        ],
+        "macro_f1": 0.9666565012856778,
+        "ece": 0.06750364440351957
+      },
+      "new_background": {
+        "n": 8224,
+        "accuracy": 0.5808608949416343,
+        "accuracy_ci95": [
+          0.5704036964980544,
+          0.5913211332684825
+        ],
+        "macro_f1": 0.6099365901758871,
+        "ece": 0.10013730060816507
+      },
+      "field": {
+        "n": 236,
+        "accuracy": 0.19491525423728814,
+        "accuracy_ci95": [
+          0.1440677966101695,
+          0.2457627118644068
+        ],
+        "macro_f1": 0.21008826341643677,
+        "ece": 0.22052179349554796,
+        "crop_known_accuracy": 0.5466101694915254
+      },
+      "not_leaf": {
+        "n": 500,
+        "rejected": 1.0
+      },
+      "field_all": {
+        "n": 2561,
+        "accuracy": 0.1304178055447091,
+        "accuracy_ci95": [
+          0.116751269035533,
+          0.14447481452557595
+        ],
+        "macro_f1": 0.13725843313341413,
+        "ece": 0.35524488172404056,
+        "crop_known_accuracy": 0.47442405310425617
+      }
+    },
+    "debiased": {
+      "name": "MobileNetV2 debiased",
+      "lab": {
+        "n": 8224,
+        "accuracy": 0.9484435797665369,
+        "accuracy_ci95": [
+          0.9433365758754864,
+          0.9530642023346303
+        ],
+        "macro_f1": 0.9405606796129728,
+        "ece": 0.06533631581653651
+      },
+      "new_background": {
+        "n": 8224,
+        "accuracy": 0.9327577821011673,
+        "accuracy_ci95": [
+          0.9274075875486382,
+          0.9381079766536965
+        ],
+        "macro_f1": 0.9220803762894443,
+        "ece": 0.07109817280887053
+      },
+      "field": {
+        "n": 236,
+        "accuracy": 0.3559322033898305,
+        "accuracy_ci95": [
+          0.2923728813559322,
+          0.4152542372881356
+        ],
+        "macro_f1": 0.33888095080905534,
+        "ece": 0.18651133873578857,
+        "crop_known_accuracy": 0.6059322033898306
+      },
+      "not_leaf": {
+        "n": 500,
+        "rejected": 0.96
+      },
+      "field_all": {
+        "n": 2561,
+        "accuracy": 0.2905115189379149,
+        "accuracy_ci95": [
+          0.27294025771183134,
+          0.3092541975790707
+        ],
+        "macro_f1": 0.26964845604324456,
+        "ece": 0.19600855745884274,
+        "crop_known_accuracy": 0.5845372901210465
+      }
+    },
+    "field": {
+      "name": "Debiased + field photos",
+      "lab": {
+        "n": 8224,
+        "accuracy": 0.9500243190661478,
+        "accuracy_ci95": [
+          0.9449173151750972,
+          0.9548881322957199
+        ],
+        "macro_f1": 0.9433965295051463,
+        "ece": 0.0693740607511093
+      },
+      "new_background": {
+        "n": 8224,
+        "accuracy": 0.9258268482490273,
+        "accuracy_ci95": [
+          0.9199902723735408,
+          0.9314232733463035
+        ],
+        "macro_f1": 0.9159671131559728,
+        "ece": 0.06847141458424613
+      },
+      "field": {
+        "n": 236,
+        "accuracy": 0.5211864406779662,
+        "accuracy_ci95": [
+          0.45752118644067796,
+          0.5847457627118644
+        ],
+        "macro_f1": 0.5150244310128497,
+        "ece": 0.13070627687088512,
+        "crop_known_accuracy": 0.7245762711864406
+      },
+      "not_leaf": {
+        "n": 500,
+        "rejected": 0.962
+      }
+    }
+  },
+  "deployed": {
+    "model": "field",
+    "temperature": 0.8255761003506266,
+    "threshold": 0.68,
+    "lab": {
+      "n": 8224,
+      "accuracy": 0.9500243190661478,
+      "accuracy_ci95": [
+        0.9449173151750972,
+        0.9548881322957199
+      ],
+      "macro_f1": 0.9433965295051463,
+      "ece": 0.027234931871410933
+    },
+    "field": {
+      "n": 236,
+      "accuracy": 0.5211864406779662,
+      "accuracy_ci95": [
+        0.45752118644067796,
+        0.5847457627118644
+      ],
+      "macro_f1": 0.5150244310128497,
+      "ece": 0.15239086305185898
+    },
+    "lab_with_threshold": {
+      "answered": 0.9218142023346303,
+      "accuracy_when_answered": 0.9804775095633821
+    },
+    "field_with_threshold": {
+      "answered": 0.4830508474576271,
+      "accuracy_when_answered": 0.6491228070175439
+    }
+  },
+  "background_probe": {
+    "border_pixels_only_accuracy": 0.5414640077821011,
+    "same_probe_after_background_swap": 0.0646887159533074,
+    "always_guess_largest_class": 0.10068093385214008,
+    "random_guess": 0.02631578947368421
+  },
+  "data": {
+    "seed": 42,
+    "image_size": 160,
+    "plantvillage": {
+      "images": 54305,
+      "leaf_groups": 21323,
+      "images_with_leaf_id": 40490,
+      "exact_duplicates": 21,
+      "without_mask": 0,
+      "train": 37858,
+      "val": 8223,
+      "test": 8224,
+      "per_class": {
+        "Apple___Apple_scab": 630,
+        "Apple___Black_rot": 621,
+        "Apple___Cedar_apple_rust": 275,
+        "Apple___healthy": 1645,
+        "Blueberry___healthy": 1502,
+        "Cherry_(including_sour)___Powdery_mildew": 1052,
+        "Cherry_(including_sour)___healthy": 854,
+        "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 513,
+        "Corn_(maize)___Common_rust_": 1192,
+        "Corn_(maize)___Northern_Leaf_Blight": 985,
+        "Corn_(maize)___healthy": 1162,
+        "Grape___Black_rot": 1180,
+        "Grape___Esca_(Black_Measles)": 1383,
+        "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 1076,
+        "Grape___healthy": 423,
+        "Orange___Haunglongbing_(Citrus_greening)": 5507,
+        "Peach___Bacterial_spot": 2297,
+        "Peach___healthy": 360,
+        "Pepper,_bell___Bacterial_spot": 997,
+        "Pepper,_bell___healthy": 1478,
+        "Potato___Early_blight": 1000,
+        "Potato___Late_blight": 1000,
+        "Potato___healthy": 152,
+        "Raspberry___healthy": 371,
+        "Soybean___healthy": 5090,
+        "Squash___Powdery_mildew": 1835,
+        "Strawberry___Leaf_scorch": 1109,
+        "Strawberry___healthy": 456,
+        "Tomato___Bacterial_spot": 2127,
+        "Tomato___Early_blight": 1000,
+        "Tomato___Late_blight": 1909,
+        "Tomato___Leaf_Mold": 952,
+        "Tomato___Septoria_leaf_spot": 1771,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+        "Tomato___Target_Spot": 1404,
+        "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357,
+        "Tomato___Tomato_mosaic_virus": 373,
+        "Tomato___healthy": 1591
+      }
+    },
+    "bg_train": 3000,
+    "neg_train": 1575,
+    "neg_val": 281,
+    "neg_test": 500,
+    "bg_unseen": 1000,
+    "plantdoc": {
+      "train": 1962,
+      "val": 363,
+      "test": 236,
+      "classes": 28,
+      "unreadable_or_duplicate": 17
+    }
+  }
+}

@@ -2,8 +2,7 @@
 
 Upload a photo of a leaf and get the likely disease, a confidence score and a heatmap of where the model looked. The project is also a study of **dataset bias**: how much of a plant disease model's accuracy comes from the leaf, and how much from the background.
 
-> [!NOTE]
-> **Status:** the code is complete, but the final trained model and its evaluation results are not in the repository yet. Until `models/` exists, the app loads but cannot diagnose. See [Train the model](#train-the-model).
+**95.0% accuracy on lab photos, 52.1% on photos taken outdoors.** That gap is the subject of the research; see [Results](#results).
 
 ## Features
 
@@ -52,20 +51,41 @@ The PlantVillage images were photographed on plain backgrounds, and the backgrou
 | `debiased` | MobileNetV2 with background randomisation and balanced sampling |
 | `field` | `debiased`, fine-tuned with PlantDoc training photos (used by the app) |
 
-Each is measured on lab photos, the same leaves on unseen backgrounds, and field photos. A probe that sees only 8 border pixels measures the bias in the dataset itself. Results are written to `results/` and shown on the app's Research page.
+### Results
+
+Test accuracy, from [`results/metrics.json`](results/metrics.json). The app shows the same figures on its Research page.
+
+| Model | Lab photos (8,224) | New backgrounds (8,224) | Field photos (236) |
+| --- | --- | --- | --- |
+| `cnn` | 96.4% | 30.0% | 4.7% |
+| `baseline` | 97.2% | 58.1% | 19.5% |
+| `debiased` | 94.8% | 93.3% | 35.6% |
+| `field` | 95.0% | 92.6% | **52.1%** |
+
+![Test accuracy of the four models on lab photos, new backgrounds and field photos](results/model_comparison.png)
+
+- **The dataset is biased.** A classifier that sees only 8 border pixels, and no leaf, is right 54.1% of the time. Always guessing the largest class gives 10.1%, and random guessing 2.6%. With the backgrounds swapped the same probe falls to 6.5%.
+- **High lab accuracy can mislead.** The small CNN scores 96.4% in the lab and 4.7% in the field.
+- **Background randomisation helps outdoors.** `baseline` and `debiased` never train on PlantDoc, so both can be compared on all 2,561 of its photos: 13.0% against 29.1%. It costs 2.4 points of lab accuracy.
+- **A few field photos help more.** Fine-tuning on 1,962 PlantDoc photos raises field accuracy to 52.1% (95% confidence interval 45.8% to 58.5%).
+- **"Not sure" removes some errors, not all.** The app gives a diagnosis for 48.3% of field photos and is right for 64.9% of those. The threshold was set for 75% on validation photos, so it did not carry over fully to the test set.
+
+Two tests are easier than real use. The "new backgrounds" are unseen images, but leaves are pasted onto them the same way as in training, which favours the two models trained like that. The "not a leaf" examples (96.2% rejected) come from Imagenette, the same source as in training.
+
+Per-class figures are in [`results/per_class_lab_test.csv`](results/per_class_lab_test.csv), with a [confusion matrix](results/confusion_matrix.png) and [training curves](results/training_curves.png). Most lab errors are between tomato diseases.
 
 ### Data
 
 | | Images |
 | --- | --- |
 | PlantVillage, train / validation / test | 37,858 / 8,223 / 8,224 |
-| PlantDoc, train / validation / test | 1,961 / 364 / 236 |
+| PlantDoc, train / validation / test | 1,962 / 363 / 236 |
 
 The 54,305 PlantVillage images form 21,323 leaf groups. Only 40,490 images come with a leaf ID; each of the others counts as its own leaf unless it is pixel-identical to another, so some leakage between splits cannot be ruled out for them.
 
 ## Run the app
 
-You need Python 3.11 or newer, Node.js 22 or newer and a trained model in `models/`.
+You need Python 3.11 or newer and Node.js 22 or newer. The trained model is included in `models/`.
 
 ```bash
 python -m venv .venv
@@ -86,7 +106,7 @@ Open <http://localhost:5173>. The API documentation is at <http://localhost:8000
 
 ### With Docker
 
-One container serves both the API and the web app. It needs `models/` and `results/metrics.json` from a training run.
+One container serves both the API and the web app.
 
 ```bash
 docker build -t leafcheck .
@@ -142,7 +162,7 @@ To host the web app on its own (for example on Vercel), set the root directory t
 ```bash
 pip install -r backend/requirements-dev.txt
 ruff check . && ruff format --check .
-cd backend && pytest                 # model tests are skipped without models/
+cd backend && pytest
 cd ../frontend && npm test && npm run build
 ```
 
@@ -150,8 +170,8 @@ cd ../frontend && npm test && npm run build
 backend/     FastAPI service
 frontend/    React web app (Vite)
 ml/          data preparation, training, evaluation, export
-models/      exported model (created by training)
-results/     metrics and figures (created by training)
+models/      exported model
+results/     metrics and figures
 ```
 
 ## Limitations
