@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img src="docs/banner-light.svg" alt="Plant Disease AI: web prototype for leaf-image diagnosis." width="100%">
+</picture>
+
 # Plant Disease Classification
 
 Upload a photo of a leaf and get the likely disease, a confidence score and a heatmap of where the model looked. The project is also a study of **dataset bias**: how much of a plant disease model's accuracy comes from the leaf, and how much from the background.
